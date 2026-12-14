@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alan Analisa — Análise de Dados</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div>
+        <h1>Alan Analisa</h1>
+        <p>Painel interativo de análise de dados</p>
+      </div>
+      <div class="menu-container">
+        <button id="menuToggleBtn" class="btn btn-secondary menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"></circle>
+            <line x1="9" y1="6" x2="21" y2="6"></line>
+            <circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+            <line x1="9" y1="12" x2="21" y2="12"></line>
+            <circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"></circle>
+            <line x1="9" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <div id="actionsMenu" class="actions-dropdown">
+          <a href="pages/relatorios.html" class="menu-item">Relatórios</a>
+          <a href="pages/sobre.html" class="menu-item">Sobre</a>
+          <label class="menu-item menu-item-primary" for="csvInput">Carregar CSV</label>
+          <button id="loadSampleBtn" class="menu-item" type="button">Usar dados de exemplo</button>
+          <button id="exportPdfBtn" class="menu-item" type="button">Salvar PDF</button>
+        </div>
+
+        <input type="file" id="csvInput" accept=".csv" hidden />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="status-bar">
+      <span>Arquivo atual: <strong id="fileName">Nenhum arquivo carregado</strong></span>
+    </section>
+
+    <section class="kpis">
+      <article class="card kpi-card">
+        <span>Total de Registros</span>
+        <strong id="kpiRows">0</strong>
+      </article>
+      <article class="card kpi-card">
+        <span>Soma</span>
+        <strong id="kpiSum">0</strong>
+      </article>
+      <article class="card kpi-card">
+        <span>Média</span>
+        <strong id="kpiAvg">0</strong>
+      </article>
+      <article class="card kpi-card">
+        <span>Maior Valor</span>
+        <strong id="kpiMax">0</strong>
+      </article>
+    </section>
+
+    <section class="card controls">
+      <div class="control-group">
+        <label for="categorySelect">Categoria (Eixo X)</label>
+        <select id="categorySelect"></select>
+      </div>
+      <div class="control-group">
+        <label for="valueSelect">Métrica Numérica (Eixo Y)</label>
+        <select id="valueSelect"></select>
+      </div>
+      <div class="control-group">
+        <label for="chartTypeSelect">Tipo de Gráfico</label>
+        <select id="chartTypeSelect">
+          <option value="bar">Barras</option>
+          <option value="line">Linha</option>
+          <option value="doughnut">Rosca</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card chart-section">
+      <h2>Visualização</h2>
+      <div class="chart-wrapper">
+        <canvas id="analysisChart"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; color: #f1f5f9;">
+        Adicionar Novo Produto / Registro
+      </h2>
+      <form id="addRowForm" class="controls" style="align-items: end;">
+        <div id="dynamicFormFields" style="display: contents;"></div>
+        <button type="submit" class="btn btn-primary">+ Adicionar</button>
+      </form>
+    </section>
+
+    <section class="card table-section">
+      <div class="table-header">
+        <h2>Prévia dos Dados</h2>
+        <input type="text" id="searchInput" placeholder="Filtrar registros..." />
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/parser.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
